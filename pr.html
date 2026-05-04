@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>Shahd Khaled Ibrahim</title>
+    <style>
+        :root {
+            --navy-deep:   #050C18;
+            --navy-soft:   #0A1628;
+            --navy-card:   #0D1F3C;
+            --navy-hover:  #112347;
+            --blue:        #2979FF;
+            --blue-light:  #5B9BFF;
+            --blue-glow:   rgba(41, 121, 255, 0.18);
+            --text-main:   #E8EDF5;
+            --text-muted:  #7A8BAA;
+            --border:      rgba(41, 121, 255, 0.22);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--navy-deep);
+            background-image:
+                radial-gradient(ellipse at 75% 8%, rgba(41, 121, 255, 0.13) 0%, transparent 55%),
+                radial-gradient(ellipse at 10% 90%, rgba(14, 50, 120, 0.12) 0%, transparent 50%);
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-main);
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            height: 72px;
+            background-color: rgba(10, 22, 40, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--blue-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul { display: flex; gap: 40px; list-style: none; }
+
+        nav ul li a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 3px;
+            border-bottom: 1px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--blue-light); border-color: var(--blue-light); }
+
+        .anchor {
+            display: block;
+            height: 72px;
+            margin-top: -72px;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 32px;
+            padding: 100px 80px 110px;
+            min-height: calc(100vh - 72px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* decorative circle */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1px solid rgba(41, 121, 255, 0.08);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 750px;
+            height: 750px;
+            border-radius: 50%;
+            border: 1px solid rgba(41, 121, 255, 0.05);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .pr {
+            max-width: 680px;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 7vw, 82px);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 28px;
+        }
+
+        h1 span { color: var(--blue-light); }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--blue), var(--blue-light));
+            border-radius: 2px;
+            margin: 0 auto 28px;
+        }
+
+        .bio {
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .acon { display: flex; gap: 16px; align-items: center; justify-content: center; }
+
+        .acon a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            color: var(--blue-light);
+            font-size: 17px;
+            text-decoration: none;
+            transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .acon a:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ── SECTION TITLES ── */
+        h2 {
+            text-align: center;
+            padding: 50px 30px 16px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        h2 span { color: var(--blue-light); }
+
+        /* ── SECTION BOXES ── */
+        .section2 {
+            background-color: var(--navy-soft);
+            margin: 10px;
+            padding: 30px 20px 40px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .contaner {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        /* ── SKILLS MARQUEE ── */
+        .marquee-wrapper {
+            overflow: hidden;
+            position: relative;
+            padding: 10px 0;
+        }
+        .marquee-wrapper::before,
+        .marquee-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 120px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .marquee-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, var(--navy-soft), transparent);
+        }
+        .marquee-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, var(--navy-soft), transparent);
+        }
+        .marquee-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: marquee-scroll 28s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .skill-card {
+            background-color: var(--navy-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px 32px;
+            text-align: center;
+            transition: background 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            flex-shrink: 0;
+            min-width: 160px;
+            cursor: default;
+        }
+        .skill-card:hover {
+            background-color: var(--navy-hover);
+            border-color: var(--blue);
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(41,121,255,0.18);
+        }
+        .skill-card img {
+            display: block;
+            margin: 0 auto 14px;
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .skill-label {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-light);
+        }
+
+        /* ── PROJECT CARDS ── */
+        .project-card {
+            background-color: var(--navy-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 240px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(41, 121, 255, 0.2);
+        }
+
+        .project-img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 160px;
+        }
+
+        .project-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        /* overlay on hover */
+        .project-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, rgba(5, 12, 24, 0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .project-img-wrap::after { opacity: 1; }
+
+        .project-info {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .project-name {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            text-align: center;
+        }
+
+        .visit-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: transparent;
+            color: var(--blue-light);
+            border: 1.5px solid var(--blue);
+            border-radius: 8px;
+            padding: 9px 20px;
+            font-size: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            margin-top: auto;
+        }
+
+        .visit-btn:hover {
+            background: var(--blue);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .visit-btn i { margin-right: 6px; font-size: 11px; }
+
+        /* ── ABOUT ── */
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ── CV BUTTON ── */
+        .cv-wrap {
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .cv-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--blue-light);
+            border: 1.5px solid var(--blue);
+            border-radius: 8px;
+            padding: 12px 44px;
+            font-size: 13px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .cv-btn:hover {
+            background: var(--blue);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: #030810;
+            color: var(--text-muted);
+            padding: 40px 0 24px;
+            text-align: center;
+            line-height: 1.8;
+            border-top: 1px solid var(--border);
+        }
+
+        footer .foot-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        footer .foot-name span { color: var(--blue-light); }
+        footer p { margin: 4px 0; font-size: 14px; }
+        footer .foot-links { margin: 14px 0; }
+
+        footer .foot-links a {
+            color: var(--blue-light);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+
+        footer .foot-links a:hover { opacity: 0.7; }
+        footer .copy { margin-top: 20px; font-size: 12px; color: #2a3550; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav { padding: 0 24px; }
+            nav ul { gap: 18px; }
+            .hero { padding: 50px 28px 60px; }
+            .project-card { width: 200px; }
+        }
+
+        @media (max-width: 600px) {
+            .project-card { width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <p class="logo">Shahd</p>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            
+        </ul>
+    </nav>
+
+    <!-- HOME -->
+    <span class="anchor" id="home"></span>
+    <section class="hero">
+        <div class="pr">
+            <p class="eyebrow">Front-End Developer</p>
+            <h1>My name is <span>Shahd</span><br>Khaled Ibrahim.</h1>
+           
+            <div class="acon">
+                <a href="https://www.facebook.com/share/1B6M2rFthv/" target="_blank" title="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/shahd-khaled-252719361" target="_blank" title="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+   
+
+    <!-- SKILLS -->
+    <h2>My <span>Tech Stack</span></h2>
+    <section class="section2">
+        <div class="marquee-wrapper">
+            <div class="marquee-track" id="marqueeTrack">
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML5">
+                    <p class="skill-label">HTML</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS3">
+                    <p class="skill-label">CSS</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript">
+                    <p class="skill-label">JavaScript</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg" alt="Java">
+                    <p class="skill-label">Java</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg" alt="C++">
+                    <p class="skill-label">C++</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Csharp_Logo.png" alt="C#">
+                    <p class="skill-label">C#</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png" alt="SQL">
+                    <p class="skill-label">SQL</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" alt="PHP">
+                    <p class="skill-label">PHP</p>
+                </div>
+
+                <div class="skill-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React">
+                    <p class="skill-label">React</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Duplicate cards so the loop is perfectly seamless
+        (function() {
+            const track = document.getElementById('marqueeTrack');
+            if (track) {
+                track.innerHTML += track.innerHTML;
+            }
+        })();
+    </script>
+
+    <!-- PROJECTS -->
+    <span class="anchor" id="projects"></span>
+    <h2>My <span>Projects</span></h2>
+    <section class="section2">
+        <div class="contaner">
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Charles Project">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Charles</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/CharlesCharles/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://fatma372.github.io/Inance/images/slider-img.png" alt="Finance Project">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Finance</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/INANCEINANCE/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.cRxs0nPwp7qFz3f1RhN2dAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sun Project">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Sun</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/sunsun/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://png.pngtree.com/element_origin_min_pic/16/08/03/1157a16ae087a74.jpg" alt="Eye Project">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Eye</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/i/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://pic.i7lm.com/wp-content/uploads/2019/11/%D8%B5%D9%88%D8%B1-%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A925.jpg" alt="Gallery Project">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Gallery</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/gallery/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TECHZONE -->
+    <span class="anchor" id="techzone"></span>
+    <h2><span>TechZone</span></h2>
+    <section class="section2">
+        <div class="contaner">
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://m7et.com/wp-content/uploads/2021/07/2-4.jpg" alt="TechZone Home">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Home1</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/tekzon/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://m7et.com/wp-content/uploads/2021/07/2-4.jpg" alt="TechZone Track">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Track</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/techZonee/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://m7et.com/wp-content/uploads/2021/07/2-4.jpg" alt="TechZone Network">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Network</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/nt/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-wrap">
+                    <img src="https://m7et.com/wp-content/uploads/2021/07/2-4.jpg" alt="TechZone Ex Network">
+                </div>
+                <div class="project-info">
+                    <p class="project-name">Ex Network</p>
+                    <a class="visit-btn" href="https://shahdkkld.github.io/en/" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Project
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CV -->
+    <div class="cv-wrap">
+        <a class="cv-btn" href="jj.docx" download>
+            <i class="fa-solid fa-download" style="margin-right:8px;"></i>Download CV
+        </a>
+    </div>
+
+    <!-- FOOTER / CONTACT -->
+    <span class="anchor" id="contact"></span>
+    <footer>
+        <p class="foot-name">Shahd <span>Khaled</span></p>
+        <p>Front-End Developer</p>
+        
+        <div class="foot-links">
+            <a href="https://www.facebook.com/share/1B6M2rFthv/" target="_blank">
+                <i class="fa-brands fa-facebook"></i> Facebook
+            </a>
+            <a href="https://www.linkedin.com/in/shahd-khaled-252719361" target="_blank">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+        </div>
+        <p class="copy">© 2026 Eng. Shahd Khaled </p>
+    </footer>
+
+</body>
+</html>
